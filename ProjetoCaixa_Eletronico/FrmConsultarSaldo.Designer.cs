@@ -39,7 +39,7 @@
             // 
             LblValorSaldo.AutoSize = true;
             LblValorSaldo.Font = new Font("Segoe UI", 26.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            LblValorSaldo.Location = new Point(159, 193);
+            LblValorSaldo.Location = new Point(163, 192);
             LblValorSaldo.Name = "LblValorSaldo";
             LblValorSaldo.Size = new Size(120, 47);
             LblValorSaldo.TabIndex = 0;
@@ -75,6 +75,7 @@
             BtnVoltar.TabIndex = 2;
             BtnVoltar.Text = "Voltar";
             BtnVoltar.UseVisualStyleBackColor = true;
+            BtnVoltar.Click += BtnVoltar_Click;
             // 
             // FrmConsultarSaldo
             // 

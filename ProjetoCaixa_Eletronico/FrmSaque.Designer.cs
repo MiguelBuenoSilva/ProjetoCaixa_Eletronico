@@ -83,6 +83,7 @@
             BtnConfirmarSaque.TabIndex = 4;
             BtnConfirmarSaque.Text = "Confirmar Saque";
             BtnConfirmarSaque.UseVisualStyleBackColor = true;
+            BtnConfirmarSaque.Click += BtnConfirmarSaque_Click_1;
             // 
             // BtnVoltar
             // 
@@ -106,7 +107,6 @@
             Controls.Add(PainelSaque);
             Name = "FrmSaque";
             Text = "FrmSaque";
-           
             PainelSaque.ResumeLayout(false);
             PainelSaque.PerformLayout();
             ResumeLayout(false);

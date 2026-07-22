@@ -46,6 +46,7 @@
             BtnSacar.TabIndex = 0;
             BtnSacar.Text = "Saque";
             BtnSacar.UseVisualStyleBackColor = true;
+            BtnSacar.Click += BtnSacar_Click;
             // 
             // BtnConsultar
             // 
@@ -55,6 +56,7 @@
             BtnConsultar.TabIndex = 1;
             BtnConsultar.Text = "Consultar Saldo";
             BtnConsultar.UseVisualStyleBackColor = true;
+            BtnConsultar.Click += BtnConsultar_Click;
             // 
             // BtnDepositar
             // 
@@ -64,6 +66,7 @@
             BtnDepositar.TabIndex = 2;
             BtnDepositar.Text = "Deposíto";
             BtnDepositar.UseVisualStyleBackColor = true;
+            BtnDepositar.Click += BtnDepositar_Click;
             // 
             // BtnExtrato
             // 
@@ -73,6 +76,7 @@
             BtnExtrato.TabIndex = 3;
             BtnExtrato.Text = "Extrato da Conta";
             BtnExtrato.UseVisualStyleBackColor = true;
+            BtnExtrato.Click += BtnExtrato_Click;
             // 
             // BtnEncerrar
             // 
@@ -82,6 +86,7 @@
             BtnEncerrar.TabIndex = 4;
             BtnEncerrar.Text = "Encerrar";
             BtnEncerrar.UseVisualStyleBackColor = true;
+            BtnEncerrar.Click += BtnEncerrar_Click;
             // 
             // panel1
             // 

@@ -25,10 +25,9 @@ namespace ProjetoCaixa_Eletronico
             LblValorSaldo.Text = $"{DadosDaConta.Saldo:C2}";
         }
 
-        private void btnVoltar_Click(object sender, EventArgs e)
+        private void BtnVoltar_Click(object sender, EventArgs e)
         {
             this.Close();
         }
-
     }
 }

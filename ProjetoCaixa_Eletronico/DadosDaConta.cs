@@ -11,6 +11,7 @@ namespace ProjetoCaixa_Eletronico
         // Regras de Negócio e Dados do Usuário Único
         public const string NomeSistema = "Caixa Pro";
         public const string SenhaCorreta = "1234"; // Senha fixa definida no código
+        public const string Titular = "Miguel";
         public static decimal Saldo { get; set; } = 1000.00m; // Saldo inicial de exemplo
 
         // Histórico de Operações (Extrato)
@@ -38,4 +39,4 @@ namespace ProjetoCaixa_Eletronico
         }
     }
 }
-}
+

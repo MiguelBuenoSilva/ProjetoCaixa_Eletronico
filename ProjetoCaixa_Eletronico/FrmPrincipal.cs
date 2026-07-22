@@ -18,7 +18,33 @@ namespace ProjetoCaixa_Eletronico
             InitializeComponent();
             formLoginOriginal = loginForm;
             this.Text = DadosDaConta.NomeSistema + " - Menu Principal";
-           
+
+        }
+
+        // Eventos de clique dos botões:
+        private void BtnConsultar_Click(object sender, EventArgs e)
+        {
+            TrocarTela("Consultar");
+        }
+
+        private void BtnSacar_Click(object sender, EventArgs e)
+        {
+            TrocarTela("Saque");
+        }
+
+        private void BtnDepositar_Click(object sender, EventArgs e)
+        {
+            TrocarTela("Deposito");
+        }
+
+        private void BtnExtrato_Click(object sender, EventArgs e)
+        {
+            TrocarTela("Extrato");
+        }
+
+        private void BtnEncerrar_Click(object sender, EventArgs e)
+        {
+            TrocarTela("Sair");
         }
 
         // Método centralizador que usa o Switch Case para navegar entre as telas
@@ -31,20 +57,20 @@ namespace ProjetoCaixa_Eletronico
                     telaConsulta.ShowDialog();
                     break;
 
-                case "Saca":
+                case "Saque":
                     FrmSaque telaSaque = new FrmSaque(this);
                     telaSaque.ShowDialog();
                     break;
 
                 case "Deposito":
-                    FormDeposito telaDeposito = new FrmDeposito(this);
+                    FrmDeposito telaDeposito = new FrmDeposito(this); // Corrigido de FormDeposito para FrmDeposito
                     telaDeposito.ShowDialog();
                     break;
 
-                case "Extrato":
-                    FrmExtrato telaExtrato = new FrmExtrato();
-                    telaExtrato.ShowDialog();
-                    break;
+                //case "Extrato":
+                //    FrmExtrato telaExtrato = new FrmExtrato();
+                //    telaExtrato.ShowDialog();
+                //    break;
 
                 case "Sair":
                     DadosDaConta.ResetarSessao();
@@ -58,31 +84,6 @@ namespace ProjetoCaixa_Eletronico
             }
         }
 
-        // Eventos de clique dos botões:
-
-        private void btnConsultar_Click(object sender, EventArgs e)
-        {
-            TrocarTela("Consultar");
-        }
-
-        private void btnSacar_Click(object sender, EventArgs e)
-        {
-            TrocarTela("Saque");
-        }
-
-        private void btnDepositar_Click(object sender, EventArgs e)
-        {
-            TrocarTela("Deposito");
-        }
-
-        private void btnExtrato_Click(object sender, EventArgs e)
-        {
-            TrocarTela("Extrato");
-        }
-
-        private void btnEncerrarSessao_Click(object sender, EventArgs e)
-        {
-            TrocarTela("Sair");
-        }
+        
     }
 }

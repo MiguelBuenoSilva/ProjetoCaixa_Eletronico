@@ -86,6 +86,7 @@
             BtnEntrar.TabIndex = 5;
             BtnEntrar.Text = "Entrar";
             BtnEntrar.UseVisualStyleBackColor = false;
+            BtnEntrar.Click += BtnEntrar_Click;
             // 
             // label1
             // 
