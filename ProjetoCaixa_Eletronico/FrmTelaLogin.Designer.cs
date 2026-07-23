@@ -52,6 +52,8 @@
             TxtSenha.PasswordChar = '*';
             TxtSenha.Size = new Size(261, 23);
             TxtSenha.TabIndex = 4;
+            TxtSenha.TextChanged += TxtSenha_TextChanged;
+            TxtSenha.KeyPress += TxtSenha_KeyPress_1;
             // 
             // LblSenha
             // 
@@ -105,7 +107,7 @@
             LblMensagem.BackColor = Color.Transparent;
             LblMensagem.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             LblMensagem.ForeColor = Color.Red;
-            LblMensagem.Location = new Point(233, 305);
+            LblMensagem.Location = new Point(207, 272);
             LblMensagem.Name = "LblMensagem";
             LblMensagem.Size = new Size(40, 15);
             LblMensagem.TabIndex = 6;
@@ -127,6 +129,7 @@
             Controls.Add(TxtNomeUsuario);
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "FrmTelaLogin";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Tela de Login";
             ResumeLayout(false);
             PerformLayout();

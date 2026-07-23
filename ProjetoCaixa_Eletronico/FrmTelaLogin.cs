@@ -8,6 +8,7 @@ namespace ProjetoCaixa_Eletronico
             InitializeComponent();
             this.Text = DadosDaConta.NomeSistema + " - Login";
             LblMensagem.Text = $"Tentativas restantes: {tentativasRestantes}";
+            this.AcceptButton = BtnEntrar;
         }
 
         private void ValidarLogin()
@@ -67,7 +68,7 @@ namespace ProjetoCaixa_Eletronico
             }
         }
         // Bloqueia a digitação de letras no campo de senha
-        private void txtSenha_KeyPress(object sender, KeyPressEventArgs e)
+        private void TxtSenha_KeyPress_1(object sender, KeyPressEventArgs e)
         {
             if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
             {
@@ -84,6 +85,11 @@ namespace ProjetoCaixa_Eletronico
         private void BtnEntrar_Click(object sender, EventArgs e)
         {
             ValidarLogin();
+        }
+
+        private void TxtSenha_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

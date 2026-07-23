@@ -50,6 +50,9 @@ namespace ProjetoCaixa_Eletronico
         // Método centralizador que usa o Switch Case para navegar entre as telas
         private void TrocarTela(string acao)
         {
+
+            
+
             switch (acao)
             {
                 case "Consultar":
@@ -67,10 +70,10 @@ namespace ProjetoCaixa_Eletronico
                     telaDeposito.ShowDialog();
                     break;
 
-                //case "Extrato":
-                //    FrmExtrato telaExtrato = new FrmExtrato();
-                //    telaExtrato.ShowDialog();
-                //    break;
+                case "Extrato":
+                    FrmExtrato telaExtrato = new FrmExtrato();
+                    telaExtrato.ShowDialog();
+                    break;
 
                 case "Sair":
                     DadosDaConta.ResetarSessao();

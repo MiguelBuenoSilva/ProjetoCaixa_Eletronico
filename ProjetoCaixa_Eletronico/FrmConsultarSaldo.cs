@@ -15,8 +15,11 @@ namespace ProjetoCaixa_Eletronico
         public FrmConsultarSaldo()
         {
             InitializeComponent();
-            // AQUI: Ele é chamado no construtor assim que a tela abre!
+            
             ExibirSaldoAtual();
+            DadosDaConta.QtdConsultas++;
+
+            DadosDaConta.RegistrarOperacao($"Consulta de Saldo realizada: Saldo de {DadosDaConta.Saldo:C2}");
         }
 
         // AQUI: O método fica declarado dentro da própria classe da tela

@@ -74,6 +74,7 @@
             TxtSacarValor.Name = "TxtSacarValor";
             TxtSacarValor.Size = new Size(175, 23);
             TxtSacarValor.TabIndex = 2;
+            TxtSacarValor.KeyPress += TxtSacarValor_KeyPress_1;
             // 
             // BtnConfirmarSaque
             // 
@@ -106,6 +107,7 @@
             Controls.Add(LblSaque);
             Controls.Add(PainelSaque);
             Name = "FrmSaque";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "FrmSaque";
             PainelSaque.ResumeLayout(false);
             PainelSaque.PerformLayout();

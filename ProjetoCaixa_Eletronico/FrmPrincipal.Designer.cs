@@ -121,6 +121,7 @@
             Controls.Add(BtnConsultar);
             Controls.Add(BtnSacar);
             Name = "FrmPrincipal";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "FrmPrincipal";
             panel1.ResumeLayout(false);
             panel1.PerformLayout();

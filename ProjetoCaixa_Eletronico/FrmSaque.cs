@@ -14,6 +14,8 @@ namespace ProjetoCaixa_Eletronico
     public partial class FrmSaque : Form
     {
         private FrmPrincipal principal;
+        decimal valorSaque;
+
         public FrmSaque(FrmPrincipal formPrincipal)
         {
             InitializeComponent();
@@ -23,6 +25,7 @@ namespace ProjetoCaixa_Eletronico
 
         private void BtnConfirmarSaque_Click_1(object sender, EventArgs e)
         {
+
             Sacar();
         }
         private void BtnVoltar_Click(object sender, EventArgs e)
@@ -48,21 +51,46 @@ namespace ProjetoCaixa_Eletronico
                 return; // Para a execução aqui!
             }
 
-            // 3. Sucesso (Fluxo principal sem nenhum IF em volta)
-            DadosDaConta.Saldo -= valor;
-            DadosDaConta.RegistrarOperacao($"Saque: -{valor:C2}");
+           
 
             MessageBox.Show("Saque realizado com sucesso!", DadosDaConta.NomeSistema, MessageBoxButtons.OK, MessageBoxIcon.Information);
-            this.Close();
-        }
-        private void TxtSacarValor_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            // Se não for número, nem Backspace (para apagar), nem vírgula, ignora a tecla
-            if (!char.IsDigit(e.KeyChar) && e.KeyChar != (char)Keys.Back && e.KeyChar != ',')
+
+            // 3. Pede a confirmação da senha
+            using (FrmConfirmarSenha telaValidacao = new FrmConfirmarSenha())
             {
-                e.Handled = true; // Cancela a tecla digitada
+                // Só entra aqui se a senha for digitada corretamente
+                if (telaValidacao.ShowDialog(this) == DialogResult.OK)
+                {
+                    // 4. Efetiva o saque uma única vez
+                    DadosDaConta.Saldo -= valorSaque;
+                    DadosDaConta.QtdSaques++;
+                    DadosDaConta.RegistrarOperacao($"Saque realizado: -{valorSaque:C2}");
+
+                    MessageBox.Show($"Saque de {valorSaque:C2} realizado com sucesso!", DadosDaConta.NomeSistema, MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    this.Close();
+
+                }
             }
         }
+
+
+
+        private void TxtSacarValor_KeyPress_1(object sender, KeyPressEventArgs e)
+        {
+            // Bloqueia se não for número, Backspace ou vírgula
+            if (!char.IsDigit(e.KeyChar) && e.KeyChar != (char)Keys.Back && e.KeyChar != ',')
+            {
+                e.Handled = true;
+            }
+
+            // Impede a digitação de uma segunda vírgula
+            if (e.KeyChar == ',' && TxtSacarValor.Text.Contains(","))
+            {
+                e.Handled = true;
+            }
+        }
+
     }
 }
 

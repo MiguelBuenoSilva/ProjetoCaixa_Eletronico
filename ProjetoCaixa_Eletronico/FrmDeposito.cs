@@ -12,6 +12,7 @@ namespace ProjetoCaixa_Eletronico
 {
     public partial class FrmDeposito : Form
     {
+        decimal valor;
         private FrmPrincipal frmPrincipal;
 
         public FrmDeposito(FrmPrincipal principal)
@@ -24,48 +25,66 @@ namespace ProjetoCaixa_Eletronico
         private void BtnConfirmarDeposito_Click(object sender, EventArgs e)
         {
             Depositar();
+           
         }
 
 
         // Método responsável por processar o depósito
         private void Depositar()
         {
-            if (!decimal.TryParse(TxtDepositarValor.Text, out decimal valorDeposito))
+            if (!decimal.TryParse(TxtDepositarValor.Text, out decimal valorDeposito) || valorDeposito <= 0)
             {
-                MessageBox.Show("Por favor, digite um valor numérico válido.",
+                MessageBox.Show("Informe um valor maior que zero para o depósito.",
                                 DadosDaConta.NomeSistema,
                                 MessageBoxButtons.OK,
                                 MessageBoxIcon.Error);
                 TxtDepositarValor.Clear();
                 TxtDepositarValor.Focus();
-                return;
+                return; // Interrompe se o valor for inválido
             }
 
-            if (valorDeposito <= 0)
+            // 2. Abre a tela de confirmação de senha PASSANDO 'this' PARA FICAR POR CIMA DA TELA DE DEPÓSITO
+            using (FrmConfirmarSenha telaValidacao = new FrmConfirmarSenha())
             {
-                MessageBox.Show("Informe um valor maior que R$ 0,00 para depósito.",
-                                DadosDaConta.NomeSistema,
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Warning);
-                TxtDepositarValor.Focus();
-                return;
+                // O (this) força a janela de senha a abrir em cima do FrmDeposito
+                if (telaValidacao.ShowDialog(this) == DialogResult.OK)
+                {
+                    // 3. Se a senha deu certo, efetiva o depósito e atualiza os dados
+                    DadosDaConta.Saldo += valorDeposito;
+                    DadosDaConta.QtdDepositos++;
+                    DadosDaConta.RegistrarOperacao($"Depósito realizado: +{valorDeposito:C2}");
+
+                    MessageBox.Show($"Depósito de {valorDeposito:C2} realizado com sucesso!",
+                                    DadosDaConta.NomeSistema,
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Information);
+
+                    // 4. Só fecha a tela de depósito AGORA, depois que deu tudo certo!
+                    this.Close();
+                }
+
+
+
             }
-
-            // Atualiza o saldo global e registra a operação
-            DadosDaConta.Saldo += valorDeposito;
-            DadosDaConta.RegistrarOperacao($"Depósito realizado: +{valorDeposito:C2}");
-
-            MessageBox.Show($"Depósito de {valorDeposito:C2} realizado com sucesso!",
-                            DadosDaConta.NomeSistema,
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Information);
-
-            this.Close();
         }
 
         private void BtnVoltar_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void TxtDepositarValor_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsDigit(e.KeyChar) && e.KeyChar != (char)Keys.Back && e.KeyChar != ',')
+            {
+                e.Handled = true;
+            }
+
+            // Impede a digitação de uma segunda vírgula
+            if (e.KeyChar == ',' && TxtDepositarValor.Text.Contains(","))
+            {
+                e.Handled = true;
+            }
         }
 
 

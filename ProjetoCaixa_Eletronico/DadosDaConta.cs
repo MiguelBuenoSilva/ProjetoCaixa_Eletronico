@@ -20,12 +20,16 @@ namespace ProjetoCaixa_Eletronico
         // Estatísticas do Sistema
         public static int QtdDepositos { get; set; } = 0;
         public static int QtdSaques { get; set; } = 0;
+        public static int QtdConsultas { get; set; } = 0;
         public static int TotalOperacoes { get; set; } = 0;
 
         // Métodos de Controle
         public static void RegistrarOperacao(string descricao)
         {
-            Extrato.Add(descricao);
+            string dataHora = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
+
+            // Adiciona a string formatada na List estática
+            Extrato.Add($"{dataHora} - {descricao}");
             TotalOperacoes++;
         }
 

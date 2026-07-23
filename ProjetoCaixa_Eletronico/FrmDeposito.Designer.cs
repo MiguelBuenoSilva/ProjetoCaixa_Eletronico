@@ -63,6 +63,8 @@
             TxtDepositarValor.Name = "TxtDepositarValor";
             TxtDepositarValor.Size = new Size(237, 23);
             TxtDepositarValor.TabIndex = 8;
+            
+            TxtDepositarValor.KeyPress += TxtDepositarValor_KeyPress;
             // 
             // LblDeposito
             // 
@@ -106,6 +108,7 @@
             Controls.Add(LblDeposito);
             Controls.Add(PainelSaque);
             Name = "FrmDeposito";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "FrmDeposito";
             PainelSaque.ResumeLayout(false);
             PainelSaque.PerformLayout();
