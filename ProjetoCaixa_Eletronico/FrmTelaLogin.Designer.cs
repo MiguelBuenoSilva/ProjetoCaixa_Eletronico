@@ -52,7 +52,6 @@
             TxtSenha.PasswordChar = '*';
             TxtSenha.Size = new Size(261, 23);
             TxtSenha.TabIndex = 4;
-            TxtSenha.TextChanged += TxtSenha_TextChanged;
             TxtSenha.KeyPress += TxtSenha_KeyPress_1;
             // 
             // LblSenha

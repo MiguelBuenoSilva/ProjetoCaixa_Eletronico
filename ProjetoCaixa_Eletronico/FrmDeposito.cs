@@ -20,50 +20,43 @@ namespace ProjetoCaixa_Eletronico
             InitializeComponent();
             this.frmPrincipal = principal;
             this.Text = DadosDaConta.NomeSistema + " - Depósito";
+            this.AcceptButton = BtnConfirmarDeposito;
         }
 
         private void BtnConfirmarDeposito_Click(object sender, EventArgs e)
         {
             Depositar();
-           
+
         }
 
 
         // Método responsável por processar o depósito
         private void Depositar()
         {
-            if (!decimal.TryParse(TxtDepositarValor.Text, out decimal valorDeposito) || valorDeposito <= 0)
+
+            string textoDigitado = TxtDepositarValor.Text.Replace('.', ',');
+
+            if (!decimal.TryParse(textoDigitado, out decimal valorDeposito) || valorDeposito < 0.01m)
             {
-                MessageBox.Show("Informe um valor maior que zero para o depósito.",
-                                DadosDaConta.NomeSistema,
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Error);
+                MessageBox.Show("Informe um valor de depósito válido a partir de R$ 0,01.", DadosDaConta.NomeSistema, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 TxtDepositarValor.Clear();
                 TxtDepositarValor.Focus();
-                return; // Interrompe se o valor for inválido
+                return;
             }
 
-            // 2. Abre a tela de confirmação de senha PASSANDO 'this' PARA FICAR POR CIMA DA TELA DE DEPÓSITO
+            valorDeposito = Math.Round(valorDeposito, 2);
             using (FrmConfirmarSenha telaValidacao = new FrmConfirmarSenha())
             {
-                // O (this) força a janela de senha a abrir em cima do FrmDeposito
                 if (telaValidacao.ShowDialog(this) == DialogResult.OK)
                 {
-                    // 3. Se a senha deu certo, efetiva o depósito e atualiza os dados
                     DadosDaConta.Saldo += valorDeposito;
                     DadosDaConta.QtdDepositos++;
                     DadosDaConta.RegistrarOperacao($"Depósito realizado: +{valorDeposito:C2}");
 
-                    MessageBox.Show($"Depósito de {valorDeposito:C2} realizado com sucesso!",
-                                    DadosDaConta.NomeSistema,
-                                    MessageBoxButtons.OK,
-                                    MessageBoxIcon.Information);
+                    MessageBox.Show($"Depósito de {valorDeposito:C2} realizado com sucesso!", DadosDaConta.NomeSistema, MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                    // 4. Só fecha a tela de depósito AGORA, depois que deu tudo certo!
                     this.Close();
                 }
-
-
 
             }
         }

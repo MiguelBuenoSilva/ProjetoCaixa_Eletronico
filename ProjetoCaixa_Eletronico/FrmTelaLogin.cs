@@ -86,11 +86,6 @@ namespace ProjetoCaixa_Eletronico
         {
             ValidarLogin();
         }
-
-        private void TxtSenha_TextChanged(object sender, EventArgs e)
-        {
-
-        }
     }
 }
 

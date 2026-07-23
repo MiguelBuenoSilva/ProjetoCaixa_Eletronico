@@ -78,6 +78,7 @@
             BtnCancelar.TabIndex = 9;
             BtnCancelar.Text = "Cancelar";
             BtnCancelar.UseVisualStyleBackColor = true;
+            BtnCancelar.Click += BtnCancelar_Click;
             // 
             // TxtSenha
             // 
@@ -87,6 +88,7 @@
             TxtSenha.Size = new Size(188, 29);
             TxtSenha.TabIndex = 10;
             TxtSenha.UseSystemPasswordChar = true;
+          
             // 
             // label1
             // 

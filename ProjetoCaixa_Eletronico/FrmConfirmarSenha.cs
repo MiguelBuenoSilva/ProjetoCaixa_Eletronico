@@ -15,6 +15,7 @@ namespace ProjetoCaixa_Eletronico
         public FrmConfirmarSenha()
         {
             InitializeComponent();
+            this.AcceptButton = BtnConfirmar;
 
         }
 
@@ -37,6 +38,11 @@ namespace ProjetoCaixa_Eletronico
         private void FrmConfirmarSenha_Shown(object sender, EventArgs e)
         {
             TxtSenha.Focus();
+        }
+
+        private void BtnCancelar_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }
