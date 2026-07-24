@@ -81,7 +81,7 @@
             BtnEntrar.BackColor = Color.Blue;
             BtnEntrar.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             BtnEntrar.ForeColor = Color.White;
-            BtnEntrar.Location = new Point(66, 290);
+            BtnEntrar.Location = new Point(66, 310);
             BtnEntrar.Name = "BtnEntrar";
             BtnEntrar.Size = new Size(157, 43);
             BtnEntrar.TabIndex = 5;
@@ -106,7 +106,7 @@
             LblMensagem.BackColor = Color.Transparent;
             LblMensagem.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             LblMensagem.ForeColor = Color.Red;
-            LblMensagem.Location = new Point(207, 272);
+            LblMensagem.Location = new Point(107, 274);
             LblMensagem.Name = "LblMensagem";
             LblMensagem.Size = new Size(40, 15);
             LblMensagem.TabIndex = 6;

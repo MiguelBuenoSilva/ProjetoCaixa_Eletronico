@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmSaque));
             PainelSaque = new Panel();
             LblTelaSaque = new Label();
             LblSaque = new Label();
@@ -106,6 +107,7 @@
             Controls.Add(TxtSacarValor);
             Controls.Add(LblSaque);
             Controls.Add(PainelSaque);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "FrmSaque";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "FrmSaque";

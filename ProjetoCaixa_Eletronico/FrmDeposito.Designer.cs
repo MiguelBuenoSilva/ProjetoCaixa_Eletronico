@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmDeposito));
             BtnVoltar = new Button();
             BtnConfirmarDeposito = new Button();
             TxtDepositarValor = new TextBox();
@@ -63,7 +64,6 @@
             TxtDepositarValor.Name = "TxtDepositarValor";
             TxtDepositarValor.Size = new Size(237, 23);
             TxtDepositarValor.TabIndex = 8;
-            
             TxtDepositarValor.KeyPress += TxtDepositarValor_KeyPress;
             // 
             // LblDeposito
@@ -107,6 +107,7 @@
             Controls.Add(TxtDepositarValor);
             Controls.Add(LblDeposito);
             Controls.Add(PainelSaque);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "FrmDeposito";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "FrmDeposito";

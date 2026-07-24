@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmPrincipal));
             BtnSacar = new Button();
             BtnConsultar = new Button();
             BtnDepositar = new Button();
@@ -120,6 +121,7 @@
             Controls.Add(BtnDepositar);
             Controls.Add(BtnConsultar);
             Controls.Add(BtnSacar);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "FrmPrincipal";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "FrmPrincipal";

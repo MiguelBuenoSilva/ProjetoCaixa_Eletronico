@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmConsultarSaldo));
             LblValorSaldo = new Label();
             PainelSaque = new Panel();
             LblTelaConsulta = new Label();
@@ -39,7 +40,7 @@
             // 
             LblValorSaldo.AutoSize = true;
             LblValorSaldo.Font = new Font("Segoe UI", 26.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            LblValorSaldo.Location = new Point(163, 192);
+            LblValorSaldo.Location = new Point(119, 223);
             LblValorSaldo.Name = "LblValorSaldo";
             LblValorSaldo.Size = new Size(120, 47);
             LblValorSaldo.TabIndex = 0;
@@ -85,6 +86,7 @@
             Controls.Add(BtnVoltar);
             Controls.Add(PainelSaque);
             Controls.Add(LblValorSaldo);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "FrmConsultarSaldo";
             Text = "FrmConsultarSaldo";
             PainelSaque.ResumeLayout(false);

@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmConfirmarSenha));
             PainelSaque = new Panel();
             LblTelaDeposito = new Label();
             BtnConfirmar = new Button();
@@ -88,7 +89,6 @@
             TxtSenha.Size = new Size(188, 29);
             TxtSenha.TabIndex = 10;
             TxtSenha.UseSystemPasswordChar = true;
-          
             // 
             // label1
             // 
@@ -110,6 +110,7 @@
             Controls.Add(BtnCancelar);
             Controls.Add(BtnConfirmar);
             Controls.Add(PainelSaque);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "FrmConfirmarSenha";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "FrmConfirmarSenha";

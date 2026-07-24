@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmExtrato));
             panel1 = new Panel();
             label1 = new Label();
             BtnVoltar = new Button();
@@ -168,6 +169,7 @@
             Controls.Add(LstExtrato);
             Controls.Add(BtnVoltar);
             Controls.Add(panel1);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "FrmExtrato";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "FrmExtrato";
